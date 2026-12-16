@@ -577,6 +577,7 @@ async function main() {
   await fs.mkdir(outputDir, { recursive: true });
   await fs.rm(path.join(outputDir, "links.svg"), { force: true });
   await fs.rm(path.join(outputDir, "header.svg"), { force: true });
+  await fs.rm(path.join(outputDir, "stack.svg"), { force: true });
   const avatar = `data:image/jpeg;base64,${(await fs.readFile(avatarPath)).toString("base64")}`;
 
   const sample = process.argv.includes("--sample");
@@ -588,7 +589,7 @@ async function main() {
   await Promise.all([
     save("header-single-line.svg", renderHeader(data, avatar)),
     save("about.svg", renderAbout()),
-    save("stack.svg", renderStack()),
+    save("stack-expanded.svg", renderStack()),
     save("stats.svg", renderStats(data)),
     save("languages.svg", renderLanguages(data)),
     save("streak.svg", renderStreak(data)),

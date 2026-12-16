@@ -11,8 +11,8 @@
 </picture>
 
 <picture>
-  <source media="(prefers-color-scheme: light)" srcset="profile/cards/stack.svg">
-  <img src="profile/cards/stack.svg" width="100%" alt="Technology stack built from squares">
+  <source media="(prefers-color-scheme: light)" srcset="profile/cards/stack-expanded.svg">
+  <img src="profile/cards/stack-expanded.svg" width="100%" alt="Technology stack built from squares">
 </picture>
 
 <picture>
