@@ -8,11 +8,11 @@
     .panel{fill:var(--panel);stroke:var(--line);stroke-width:1}
     .copy{font-family:ui-monospace,SFMono-Regular,Consolas,monospace}
     .label{font-family:ui-monospace,SFMono-Regular,Consolas,monospace;fill:var(--muted);font-size:11px;letter-spacing:1.5px}
-    .tile{opacity:0;transform-box:fill-box;transform-origin:center;animation:build 13s ease-in-out infinite both}
-    .flip{transform-box:fill-box;transform-origin:center;animation:flip 13s ease-in-out infinite both}
+    .tile{opacity:1;transform-box:fill-box;transform-origin:center;animation:build 24s ease-in-out infinite both}
+    .flip{opacity:1;transform-box:fill-box;transform-origin:center;animation:flip 24s ease-in-out infinite both}
     .no-anim{opacity:1}
-    @keyframes build{0%,4%{opacity:0;transform:translateY(-5px) scale(.75)}20%,76%{opacity:1;transform:translateY(0) scale(1)}92%,100%{opacity:0;transform:translateY(4px) scale(.9)}}
-    @keyframes flip{0%,5%{opacity:0;transform:rotateX(90deg)}22%,76%{opacity:1;transform:rotateX(0)}92%,100%{opacity:0;transform:rotateX(-90deg)}}
+    @keyframes build{0%,5%{opacity:0;transform:translateY(-5px) scale(.75)}18%,84%{opacity:1;transform:translateY(0) scale(1)}96%,100%{opacity:0;transform:translateY(4px) scale(.9)}}
+    @keyframes flip{0%,5%{opacity:0;transform:rotateX(90deg)}18%,84%{opacity:1;transform:rotateX(0)}96%,100%{opacity:0;transform:rotateX(-90deg)}}
     @media(prefers-reduced-motion:reduce){.tile,.flip{animation:none;opacity:1;transform:none}}
   </style>
   <rect class="panel" x=".5" y=".5" width="899" height="279" rx="14"/>

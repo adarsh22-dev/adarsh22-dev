@@ -62,6 +62,7 @@ function text(value, x, y, options = {}) {
 }
 
 function card(title, subtitle, width, height, content) {
+  const duration = 20 + (hash(title) % 11);
   return `<svg xmlns="http://www.w3.org/2000/svg" width="${width}" height="${height}" viewBox="0 0 ${width} ${height}" role="img" aria-labelledby="title description">
   <title id="title">${escapeXml(title)}</title>
   <desc id="description">${escapeXml(subtitle)}</desc>
@@ -72,11 +73,11 @@ function card(title, subtitle, width, height, content) {
     .panel{fill:var(--panel);stroke:var(--line);stroke-width:1}
     .copy{font-family:ui-monospace,SFMono-Regular,Consolas,monospace}
     .label{font-family:ui-monospace,SFMono-Regular,Consolas,monospace;fill:var(--muted);font-size:11px;letter-spacing:1.5px}
-    .tile{opacity:0;transform-box:fill-box;transform-origin:center;animation:build 13s ease-in-out infinite both}
-    .flip{transform-box:fill-box;transform-origin:center;animation:flip 13s ease-in-out infinite both}
+    .tile{opacity:1;transform-box:fill-box;transform-origin:center;animation:build ${duration}s ease-in-out infinite both}
+    .flip{opacity:1;transform-box:fill-box;transform-origin:center;animation:flip ${duration}s ease-in-out infinite both}
     .no-anim{opacity:1}
-    @keyframes build{0%,4%{opacity:0;transform:translateY(-5px) scale(.75)}20%,76%{opacity:1;transform:translateY(0) scale(1)}92%,100%{opacity:0;transform:translateY(4px) scale(.9)}}
-    @keyframes flip{0%,5%{opacity:0;transform:rotateX(90deg)}22%,76%{opacity:1;transform:rotateX(0)}92%,100%{opacity:0;transform:rotateX(-90deg)}}
+    @keyframes build{0%,5%{opacity:0;transform:translateY(-5px) scale(.75)}18%,84%{opacity:1;transform:translateY(0) scale(1)}96%,100%{opacity:0;transform:translateY(4px) scale(.9)}}
+    @keyframes flip{0%,5%{opacity:0;transform:rotateX(90deg)}18%,84%{opacity:1;transform:rotateX(0)}96%,100%{opacity:0;transform:rotateX(-90deg)}}
     @media(prefers-reduced-motion:reduce){.tile,.flip{animation:none;opacity:1;transform:none}}
   </style>
   <rect class="panel" x=".5" y=".5" width="${width - 1}" height="${height - 1}" rx="14"/>
@@ -310,7 +311,7 @@ function renderHeader(data, image) {
     text("PROFILE / 001", 36, 34, { className: "label" }),
     sampleLabel(data),
     `<image href="${image}" x="42" y="58" width="160" height="160" preserveAspectRatio="xMidYMid slice" image-rendering="pixelated"/>`,
-    `<path d="${Array.from({ length: 39 }, (_, i) => `M${46 + (i + 1) * 4} 58v160 M42 ${62 + (i + 1) * 4}h160`).join(" ")}" fill="none" stroke="var(--grid)" stroke-width="1" opacity=".8"/>`,
+    `<path d="${Array.from({ length: 39 }, (_, i) => `M${46 + (i + 1) * 4} 58v160 M42 ${62 + (i + 1) * 4}h160`).join(" ")}" fill="none" stroke="var(--grid)" stroke-width=".7" opacity=".35"/>`,
     `<rect x="42" y="58" width="160" height="160" rx="4" fill="none" stroke="var(--line)"/>`,
     pixelName(config.name, 278, 69, 6, hash(config.name)),
     text(config.headline, 278, 207, { size: 15, weight: 600, fill: "var(--text)" }),
