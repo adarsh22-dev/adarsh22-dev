@@ -61,6 +61,21 @@ function text(value, x, y, options = {}) {
   return `<text class="${className}" x="${x}" y="${y}" font-size="${size}" font-weight="${weight}" fill="${fill}"${anchor}${spacing}>${escapeXml(value)}</text>`;
 }
 
+function wrapText(value, maxLength) {
+  const lines = [];
+  let line = "";
+  for (const word of value.split(/\s+/)) {
+    if (line && `${line} ${word}`.length > maxLength) {
+      lines.push(line);
+      line = word;
+    } else {
+      line = line ? `${line} ${word}` : word;
+    }
+  }
+  if (line) lines.push(line);
+  return lines;
+}
+
 function card(title, subtitle, width, height, content) {
   const duration = 20 + (hash(title) % 11);
   return `<svg xmlns="http://www.w3.org/2000/svg" width="${width}" height="${height}" viewBox="0 0 ${width} ${height}" role="img" aria-labelledby="title description">
@@ -329,6 +344,21 @@ function renderHeader(data, image) {
   return card(config.name, "Profile header with a square-pixel avatar and name", 900, 310, content);
 }
 
+function renderHeaderMobile(data, image) {
+  const content = [
+    text("PROFILE / 001", 18, 28, { className: "label", size: 9 }),
+    sampleLabel(data, 360, 28),
+    `<image href="${image}" x="18" y="42" width="70" height="70" preserveAspectRatio="xMidYMid slice" image-rendering="pixelated"/>`,
+    `<path d="${Array.from({ length: 16 }, (_, i) => `M${22 + (i + 1) * 4} 42v70 M18 ${46 + (i + 1) * 4}h70`).join(" ")}" fill="none" stroke="var(--grid)" stroke-width=".6" opacity=".35"/>`,
+    `<rect x="18" y="42" width="70" height="70" rx="4" fill="none" stroke="var(--line)"/>`,
+    text(config.name, 104, 66, { size: 19, weight: 700 }),
+    text(config.headline, 104, 87, { size: 9, weight: 600, fill: "var(--muted)" }),
+    text(`github.com/${config.username}`, 104, 106, { size: 10, fill: "var(--muted)" }),
+    text("BUILDING IN PUBLIC · ONE SQUARE AT A TIME", 18, 143, { size: 9, fill: palette.green, className: "label" }),
+  ].join("");
+  return card(config.name, "Mobile profile header with avatar and profile details", 380, 165, content);
+}
+
 function renderAbout() {
   const log = config.about.slice(0, 4);
   const content = [
@@ -346,6 +376,26 @@ function renderAbout() {
     text("HEAD -> main", 78, 244, { size: 11, fill: "var(--muted)" }),
   ].join("");
   return card("About", "A git log of profile details", 900, 280, content);
+}
+
+function renderAboutMobile() {
+  const log = config.about.slice(0, 4);
+  const content = [
+    text("ABOUT / git log --oneline", 18, 30, { className: "label", size: 9 }),
+    `<path d="M27 48v${log.length * 49}" stroke="${palette.green}" stroke-width="1.5" stroke-dasharray="3 4"/>`,
+    ...log.flatMap((line, index) => {
+      const y = 66 + index * 49;
+      const commit = hash(`${config.username}-${line}`).toString(16).slice(0, 7);
+      return [
+        rect(23, y - 9, 8, 8, palette.green, { delay: index * 0.25, radius: 1 }),
+        text(commit, 40, y, { size: 8, fill: palette.green }),
+        ...wrapText(line, 39).slice(0, 2).map((part, lineIndex) =>
+          text(part, 104, y + lineIndex * 12, { size: 10 })),
+      ];
+    }),
+    text("HEAD -> main", 40, 213, { size: 9, fill: "var(--muted)" }),
+  ].join("");
+  return card("About", "A mobile git log of profile details", 380, 230, content);
 }
 
 function renderStack() {
@@ -368,6 +418,26 @@ function renderStack() {
     );
   });
   return card("Tech stack", "Technology blocks flipping into place", 900, 68 + rows * 96, content.join(""));
+}
+
+function renderStackMobile() {
+  const items = config.stack.slice(0, 12);
+  const content = [text("STACK / tools I reach for", 18, 30, { className: "label", size: 9 })];
+  items.forEach((item, index) => {
+    const col = index % 2;
+    const row = Math.floor(index / 2);
+    const x = 14 + col * 180;
+    const y = 44 + row * 50;
+    content.push(
+      `<g class="flip" style="animation-delay:${index * 0.22}s">`,
+      `<rect x="${x}" y="${y}" width="170" height="42" rx="7" fill="var(--soft)" stroke="var(--line)"/>`,
+      `<rect x="${x + 9}" y="${y + 8}" width="26" height="26" rx="5" fill="${escapeXml(item.color)}"/>`,
+      text(item.mark, x + 22, y + 25, { size: 9, weight: 700, fill: "#ffffff", anchor: "middle" }),
+      text(item.name, x + 44, y + 26, { size: 11, weight: 600 }),
+      "</g>",
+    );
+  });
+  return card("Tech stack", "Mobile technology blocks flipping into place", 380, 356, content.join(""));
 }
 
 function renderStats(data) {
@@ -395,15 +465,71 @@ function renderStats(data) {
   return card("GitHub stats", "Contribution and repository counts shown as square towers", 900, 270, content.join(""));
 }
 
+function renderStatsMobile(data) {
+  const metrics = [
+    { label: "COMMITS", value: data.commits, color: palette.green },
+    { label: "PULL REQUESTS", value: data.pullRequests, color: palette.blue },
+    { label: "ISSUES", value: data.issues, color: palette.purple },
+    { label: "STARS", value: data.stars, color: palette.orange },
+    { label: "REPOSITORIES", value: data.repositories, color: palette.yellow },
+  ];
+  const max = Math.max(1, ...metrics.map((metric) => metric.value));
+  const content = [
+    text("STATS / the work adds up", 18, 30, { className: "label", size: 9 }),
+    sampleLabel(data, 360, 30),
+  ];
+  metrics.forEach((metric, index) => {
+    const col = index % 2;
+    const row = Math.floor(index / 2);
+    const x = 15 + col * 180;
+    const y = 42 + row * 58;
+    const count = Math.max(metric.value > 0 ? 1 : 0, Math.round((metric.value / max) * 4));
+    content.push(`<rect x="${x}" y="${y}" width="170" height="50" rx="7" fill="var(--soft)" stroke="var(--line)"/>`);
+    for (let block = 0; block < count; block += 1) {
+      content.push(rect(x + 10, y + 37 - block * 7, 28, 5, metric.color, {
+        delay: index * 0.18 + block * 0.06,
+        radius: 1,
+      }));
+    }
+    content.push(
+      text(metric.value.toLocaleString("en-US"), x + 48, y + 23, { size: 12, weight: 700 }),
+      text(metric.label, x + 48, y + 38, { size: 8, fill: "var(--muted)", className: "label" }),
+    );
+  });
+  content.push(text("PUBLIC CONTRIBUTIONS · LAST 365 DAYS", 190, 226, { size: 8, fill: "var(--muted)", anchor: "middle", className: "label" }));
+  return card("GitHub stats", "Mobile contribution and repository counts", 380, 245, content.join(""));
+}
+
 function languagePercentages(languages) {
-  const total = languages.reduce((sum, language) => sum + language.size, 0);
-  if (!total) return [];
-  const percentages = languages.map((language) => {
-    const exact = (language.size / total) * 100;
+  const overrides = config.languageShareOverrides ?? {};
+  const overridesByName = new Map(
+    Object.entries(overrides).map(([name, percentage]) => [name.toLowerCase(), percentage]),
+  );
+  const entries = [...languages];
+  for (const [name, percentage] of Object.entries(overrides)) {
+    if (!entries.some((language) => language.name.toLowerCase() === name.toLowerCase())) {
+      entries.push({ name, color: name.toLowerCase() === "python" ? "#3572a5" : palette.muted, size: 0 });
+    }
+    if (!Number.isInteger(percentage) || percentage < 0 || percentage > 100) {
+      throw new Error(`Invalid language share override for "${name}"`);
+    }
+  }
+  const fixedTotal = Object.values(overrides).reduce((sum, percentage) => sum + percentage, 0);
+  if (fixedTotal > 100) throw new Error("Language share overrides cannot exceed 100%");
+
+  const flexible = entries.filter((language) => !overridesByName.has(language.name.toLowerCase()));
+  const flexibleTotal = flexible.reduce((sum, language) => sum + language.size, 0);
+  if (fixedTotal < 100 && flexibleTotal === 0) {
+    throw new Error("Language shares need at least one non-overridden language");
+  }
+  const percentages = entries.map((language) => {
+    const exact = overridesByName.get(language.name.toLowerCase())
+      ?? ((language.size / flexibleTotal) * (100 - fixedTotal));
     return { ...language, count: Math.floor(exact), remainder: exact % 1 };
   });
   let remaining = 100 - percentages.reduce((sum, language) => sum + language.count, 0);
   [...percentages]
+    .filter((language) => !overridesByName.has(language.name.toLowerCase()))
     .sort((a, b) => b.remainder - a.remainder)
     .slice(0, remaining)
     .forEach((language) => { language.count += 1; });
@@ -434,6 +560,32 @@ function renderLanguages(data) {
   });
   content.push(text("SQUARES REPRESENT LANGUAGE SHARE BY SOURCE SIZE", 270, 232, { size: 10, fill: "var(--muted)", className: "label" }));
   return card("Languages", "One hundred squares showing language proportions", 900, 270, content.join(""));
+}
+
+function renderLanguagesMobile(data) {
+  const percentages = languagePercentages(data.languages);
+  const cells = percentages.flatMap((language) => Array(language.count).fill(language));
+  const content = [
+    text("LANGUAGES / every square = 1%", 18, 30, { className: "label", size: 9 }),
+    sampleLabel(data, 360, 30),
+  ];
+  cells.forEach((language, index) => {
+    const x = 17 + (index % 10) * 9;
+    const y = 49 + Math.floor(index / 10) * 9;
+    content.push(rect(x, y, 7, 7, language.color, { delay: index * 0.012, radius: 1 }));
+  });
+  percentages.slice(0, 8).forEach((language, index) => {
+    const col = index >= 4 ? 1 : 0;
+    const row = index % 4;
+    const x = 128 + col * 124;
+    const y = 62 + row * 18;
+    content.push(
+      rect(x, y - 7, 7, 7, language.color, { delay: index * 0.18, radius: 1, className: "no-anim" }),
+      text(`${language.name} ${language.count}%`, x + 11, y, { size: 8 }),
+    );
+  });
+  content.push(text("SQUARES REPRESENT CODE SHARE", 128, 145, { size: 7, fill: "var(--muted)", className: "label" }));
+  return card("Languages", "Mobile one hundred square language proportions", 380, 170, content.join(""));
 }
 
 function longestStreak(days) {
@@ -506,6 +658,45 @@ function renderStreak(data) {
   return card("Contribution streak", "A year of GitHub contributions, with the longest streak highlighted", 900, 250, content.join(""));
 }
 
+function renderStreakMobile(data) {
+  const streak = new Set(longestStreak(data.days));
+  const dayMap = new Map(data.days.map((day) => [day.date, day]));
+  const ordered = [...data.days].sort((a, b) => a.date.localeCompare(b.date));
+  const first = ordered[0] ? new Date(`${ordered[0].date}T00:00:00Z`) : new Date();
+  const start = new Date(first);
+  start.setUTCDate(start.getUTCDate() - start.getUTCDay());
+  const content = [
+    text("STREAK / the year in squares", 18, 30, { className: "label", size: 9 }),
+    sampleLabel(data, 360, 30),
+    text(`${longestStreak(data.days).length} DAYS`, 360, 48, { size: 11, weight: 700, fill: palette.green, anchor: "end" }),
+    text("LONGEST STREAK", 360, 60, { size: 7, fill: "var(--muted)", anchor: "end", className: "label" }),
+  ];
+  for (let week = 0; week < 53; week += 1) {
+    for (let weekday = 0; weekday < 7; weekday += 1) {
+      const date = new Date(start);
+      date.setUTCDate(start.getUTCDate() + week * 7 + weekday);
+      const key = date.toISOString().slice(0, 10);
+      const day = dayMap.get(key);
+      const color = day ? (streak.has(key) ? palette.yellow : levelColor(day)) : "var(--soft)";
+      content.push(rect(18 + week * 6.5, 68 + weekday * 6.5, 4.5, 4.5, color, {
+        delay: week * 0.015 + weekday * 0.025,
+        radius: 1,
+        opacity: day ? 1 : 0.4,
+      }));
+    }
+  }
+  content.push(
+    text("LESS", 18, 129, { size: 7, fill: "var(--muted)", className: "label" }),
+    rect(46, 121, 7, 7, "var(--soft)", { delay: 0, radius: 1, className: "no-anim" }),
+    rect(57, 121, 7, 7, "#0e4429", { delay: 0, radius: 1, className: "no-anim" }),
+    rect(68, 121, 7, 7, "#006d32", { delay: 0, radius: 1, className: "no-anim" }),
+    rect(79, 121, 7, 7, "#26a641", { delay: 0, radius: 1, className: "no-anim" }),
+    rect(90, 121, 7, 7, palette.green, { delay: 0, radius: 1, className: "no-anim" }),
+    text("MORE", 103, 129, { size: 7, fill: "var(--muted)", className: "label" }),
+  );
+  return card("Contribution streak", "Mobile contribution calendar with the longest streak highlighted", 380, 145, content.join(""));
+}
+
 function renderProject(project, index) {
   const content = [
     rect(28, 34, 48, 48, project.color, { delay: index * 0.18, radius: 7 }),
@@ -515,6 +706,19 @@ function renderProject(project, index) {
     text("OPEN PROJECT  ↗", 94, 98, { size: 9, fill: palette.green, className: "label" }),
   ];
   return card(project.name, project.description, 430, 125, content.join(""));
+}
+
+function renderProjectMobile(project, index) {
+  const description = wrapText(project.description, 25).slice(0, 2);
+  const content = [
+    rect(9, 25, 28, 28, project.color, { delay: index * 0.18, radius: 5 }),
+    text(project.mark, 23, 43, { size: 9, weight: 700, fill: "#ffffff", anchor: "middle" }),
+    text(project.name, 46, 35, { size: 10, weight: 700 }),
+    ...description.map((line, lineIndex) =>
+      text(line, 46, 52 + lineIndex * 11, { size: 7, fill: "var(--muted)" })),
+    text("OPEN PROJECT ↗", 46, 85, { size: 7, fill: palette.green, className: "label" }),
+  ];
+  return card(project.name, project.description, 180, 100, content.join(""));
 }
 
 function renderLink(link, index) {
@@ -531,6 +735,20 @@ function renderLink(link, index) {
   return card(`${link.label} link`, `Open ${link.label}`, 200, 90, content.join(""));
 }
 
+function renderLinkMobile(link, index) {
+  if (!/^(https?:\/\/|mailto:)/i.test(link.url)) {
+    throw new Error(`Unsupported URL for profile link "${link.label}"`);
+  }
+  const colors = [palette.green, palette.blue, palette.purple, palette.orange];
+  const content = [
+    `<rect x="2" y="5" width="68" height="34" rx="6" fill="var(--soft)" stroke="var(--line)"/>`,
+    rect(8, 14, 16, 16, colors[index % colors.length], { delay: index * 0.16, radius: 3 }),
+    text(link.mark, 16, 25, { size: 7, weight: 700, fill: "#ffffff", anchor: "middle" }),
+    text(link.label, 28, 26, { size: 8, weight: 600 }),
+  ];
+  return card(`${link.label} link`, `Open ${link.label}`, 72, 44, content.join(""));
+}
+
 async function updateReadme() {
   const startMarker = "<!-- PROFILE-LINKS:START -->";
   const endMarker = "<!-- PROFILE-LINKS:END -->";
@@ -544,7 +762,7 @@ async function updateReadme() {
 
   const width = Math.floor(90 / Math.min(config.links.length, 6));
   const links = config.links.slice(0, 6).map((link, index) =>
-    `<a href="${escapeXml(link.url)}"><img src="profile/cards/link-${index + 1}.svg" width="${width}%" alt="${escapeXml(link.label)}"></a>`,
+    `<a href="${escapeXml(link.url)}"><picture><source media="(max-width: 600px)" srcset="profile/cards/link-${index + 1}-mobile.svg"><img src="profile/cards/link-${index + 1}.svg" width="${width}%" alt="${escapeXml(link.label)}"></picture></a>`,
   ).join("\n");
   const before = source.slice(0, start + startMarker.length);
   const after = source.slice(end);
@@ -571,6 +789,23 @@ function renderFooter() {
   return card("Everything up-to-date", "A square progress bar for the final git push", 900, 150, content.join(""));
 }
 
+function renderFooterMobile() {
+  const content = [
+    text("$ git push origin main", 18, 30, { size: 10, fill: "var(--text)" }),
+    ...Array.from({ length: 36 }, (_, index) => rect(
+      18 + index * 9,
+      44,
+      6,
+      10,
+      palette.green,
+      { delay: index * 0.06, radius: 1 },
+    )),
+    text("Everything up-to-date", 18, 76, { size: 10, fill: palette.green }),
+    text("PROFILE BUILT FROM SQUARES", 360, 76, { size: 7, fill: "var(--muted)", anchor: "end", className: "label" }),
+  ];
+  return card("Everything up-to-date", "Mobile square progress bar for the final git push", 380, 96, content.join(""));
+}
+
 async function main() {
   const avatarPath = path.resolve(root, config.avatar);
   await fs.access(avatarPath);
@@ -588,16 +823,29 @@ async function main() {
 
   await Promise.all([
     save("header-single-line.svg", renderHeader(data, avatar)),
+    save("header-mobile.svg", renderHeaderMobile(data, avatar)),
     save("about.svg", renderAbout()),
+    save("about-mobile.svg", renderAboutMobile()),
     save("stack-expanded.svg", renderStack()),
+    save("stack-mobile.svg", renderStackMobile()),
     save("stats.svg", renderStats(data)),
+    save("stats-mobile.svg", renderStatsMobile(data)),
     save("languages.svg", renderLanguages(data)),
+    save("languages-mobile.svg", renderLanguagesMobile(data)),
     save("streak.svg", renderStreak(data)),
+    save("streak-mobile.svg", renderStreakMobile(data)),
     ...config.projects.slice(0, 4).map((project, index) =>
-      save(`project-${index + 1}.svg`, renderProject(project, index))),
+      Promise.all([
+        save(`project-${index + 1}.svg`, renderProject(project, index)),
+        save(`project-${index + 1}-mobile.svg`, renderProjectMobile(project, index)),
+      ])),
     ...config.links.slice(0, 6).map((link, index) =>
-      save(`link-${index + 1}.svg`, renderLink(link, index))),
+      Promise.all([
+        save(`link-${index + 1}.svg`, renderLink(link, index)),
+        save(`link-${index + 1}-mobile.svg`, renderLinkMobile(link, index)),
+      ])),
     save("footer.svg", renderFooter()),
+    save("footer-mobile.svg", renderFooterMobile()),
   ]);
   await updateReadme();
   const cardCount = 7 + Math.min(config.projects.length, 4) + Math.min(config.links.length, 6);

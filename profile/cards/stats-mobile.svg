@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="380" height="245" viewBox="0 0 380 245" role="img" aria-labelledby="title description">
+  <title id="title">GitHub stats</title>
+  <desc id="description">Mobile contribution and repository counts</desc>
+  <style>
+    :root{color-scheme:dark light;--bg:#0d1117;--panel:#161b22;--text:#e6edf3;--muted:#8b949e;--line:#30363d;--grid:#0d1117;--soft:#21262d}
+    @media(prefers-color-scheme:light){:root{--bg:#ffffff;--panel:#f6f8fa;--text:#1f2328;--muted:#59636e;--line:#d1d9e0;--grid:#ffffff;--soft:#eaeef2}}
+    *{box-sizing:border-box}
+    .panel{fill:var(--panel);stroke:var(--line);stroke-width:1}
+    .copy{font-family:ui-monospace,SFMono-Regular,Consolas,monospace}
+    .label{font-family:ui-monospace,SFMono-Regular,Consolas,monospace;fill:var(--muted);font-size:11px;letter-spacing:1.5px}
+    .tile{opacity:1;transform-box:fill-box;transform-origin:center;animation:build 27s ease-in-out infinite both}
+    .flip{opacity:1;transform-box:fill-box;transform-origin:center;animation:flip 27s ease-in-out infinite both}
+    .no-anim{opacity:1}
+    @keyframes build{0%,5%{opacity:.85;transform:translateY(-2px) scale(.96)}18%,84%{opacity:1;transform:translateY(0) scale(1)}96%,100%{opacity:.9;transform:translateY(1px) scale(.98)}}
+    @keyframes flip{0%,5%{opacity:.8;transform:rotateX(10deg)}18%,84%{opacity:1;transform:rotateX(0)}96%,100%{opacity:.9;transform:rotateX(-5deg)}}
+    @media(prefers-reduced-motion:reduce){.tile,.flip{animation:none;opacity:1;transform:none}}
+  </style>
+  <rect class="panel" x=".5" y=".5" width="379" height="244" rx="14"/>
+  <text class="label" x="18" y="30" font-size="9" font-weight="400" fill="var(--text)">STATS / the work adds up</text><rect x="15" y="42" width="170" height="50" rx="7" fill="var(--soft)" stroke="var(--line)"/><rect class="tile" x="25" y="79" width="28" height="5" rx="1" fill="#39d353" opacity="1" style="animation-delay:0.00s"/><rect class="tile" x="25" y="72" width="28" height="5" rx="1" fill="#39d353" opacity="1" style="animation-delay:0.06s"/><rect class="tile" x="25" y="65" width="28" height="5" rx="1" fill="#39d353" opacity="1" style="animation-delay:0.12s"/><rect class="tile" x="25" y="58" width="28" height="5" rx="1" fill="#39d353" opacity="1" style="animation-delay:0.18s"/><text class="copy" x="63" y="65" font-size="12" font-weight="700" fill="var(--text)">184</text><text class="label" x="63" y="80" font-size="8" font-weight="400" fill="var(--muted)">COMMITS</text><rect x="195" y="42" width="170" height="50" rx="7" fill="var(--soft)" stroke="var(--line)"/><text class="copy" x="243" y="65" font-size="12" font-weight="700" fill="var(--text)">0</text><text class="label" x="243" y="80" font-size="8" font-weight="400" fill="var(--muted)">PULL REQUESTS</text><rect x="15" y="100" width="170" height="50" rx="7" fill="var(--soft)" stroke="var(--line)"/><text class="copy" x="63" y="123" font-size="12" font-weight="700" fill="var(--text)">0</text><text class="label" x="63" y="138" font-size="8" font-weight="400" fill="var(--muted)">ISSUES</text><rect x="195" y="100" width="170" height="50" rx="7" fill="var(--soft)" stroke="var(--line)"/><rect class="tile" x="205" y="137" width="28" height="5" rx="1" fill="#f0883e" opacity="1" style="animation-delay:0.54s"/><text class="copy" x="243" y="123" font-size="12" font-weight="700" fill="var(--text)">1</text><text class="label" x="243" y="138" font-size="8" font-weight="400" fill="var(--muted)">STARS</text><rect x="15" y="158" width="170" height="50" rx="7" fill="var(--soft)" stroke="var(--line)"/><rect class="tile" x="25" y="195" width="28" height="5" rx="1" fill="#e3b341" opacity="1" style="animation-delay:0.72s"/><text class="copy" x="63" y="181" font-size="12" font-weight="700" fill="var(--text)">21</text><text class="label" x="63" y="196" font-size="8" font-weight="400" fill="var(--muted)">REPOSITORIES</text><text class="label" x="190" y="226" font-size="8" font-weight="400" fill="var(--muted)" text-anchor="middle">PUBLIC CONTRIBUTIONS · LAST 365 DAYS</text>
+</svg>

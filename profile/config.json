@@ -7,6 +7,9 @@
     "Currently exploring multi-agent systems, RAG, and MCP.",
     "I like turning ambitious ideas into useful software."
   ],
+  "languageShareOverrides": {
+    "Python": 35
+  },
   "stack": [
     { "name": "Python", "mark": "PY", "color": "#3572A5" },
     { "name": "TypeScript", "mark": "TS", "color": "#3178C6" },
