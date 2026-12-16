@@ -1,4 +1,4 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="180" height="100" viewBox="0 0 180 100" role="img" aria-labelledby="title description">
+<svg xmlns="http://www.w3.org/2000/svg" width="150" height="108" viewBox="0 0 150 108" role="img" aria-labelledby="title description">
   <title id="title">Ecommerce</title>
   <desc id="description">A multi-tenant ecommerce application.</desc>
   <style>
@@ -15,6 +15,6 @@
     @keyframes flip{0%,5%{opacity:.8;transform:rotateX(10deg)}18%,84%{opacity:1;transform:rotateX(0)}96%,100%{opacity:.9;transform:rotateX(-5deg)}}
     @media(prefers-reduced-motion:reduce){.tile,.flip{animation:none;opacity:1;transform:none}}
   </style>
-  <rect class="panel" x=".5" y=".5" width="179" height="99" rx="14"/>
-  <rect class="tile" x="9" y="25" width="28" height="28" rx="5" fill="#F0883E" opacity="1" style="animation-delay:0.54s"/><text class="copy" x="23" y="43" font-size="9" font-weight="700" fill="#ffffff" text-anchor="middle">EC</text><text class="copy" x="46" y="35" font-size="10" font-weight="700" fill="var(--text)">Ecommerce</text><text class="copy" x="46" y="52" font-size="7" font-weight="400" fill="var(--muted)">A multi-tenant ecommerce</text><text class="copy" x="46" y="63" font-size="7" font-weight="400" fill="var(--muted)">application.</text><text class="label" x="46" y="85" font-size="7" font-weight="400" fill="#39d353">OPEN PROJECT ↗</text>
+  <rect class="panel" x=".5" y=".5" width="149" height="107" rx="14"/>
+  <rect class="tile" x="8" y="24" width="26" height="26" rx="5" fill="#F0883E" opacity="1" style="animation-delay:0.54s"/><text class="copy" x="21" y="41" font-size="8" font-weight="700" fill="#ffffff" text-anchor="middle">EC</text><text class="copy" x="42" y="35" font-size="10" font-weight="700" fill="var(--text)">Ecommerce</text><text class="copy" x="42" y="51" font-size="8" font-weight="400" fill="var(--muted)">A multi-tenant</text><text class="copy" x="42" y="63" font-size="8" font-weight="400" fill="var(--muted)">ecommerce</text><text class="copy" x="42" y="75" font-size="8" font-weight="400" fill="var(--muted)">application.</text><text class="label" x="42" y="96" font-size="7" font-weight="400" fill="#39d353">OPEN PROJECT ↗</text>
 </svg>

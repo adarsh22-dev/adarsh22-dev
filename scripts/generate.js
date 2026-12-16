@@ -709,16 +709,16 @@ function renderProject(project, index) {
 }
 
 function renderProjectMobile(project, index) {
-  const description = wrapText(project.description, 25).slice(0, 2);
+  const description = wrapText(project.description, 19).slice(0, 3);
   const content = [
-    rect(9, 25, 28, 28, project.color, { delay: index * 0.18, radius: 5 }),
-    text(project.mark, 23, 43, { size: 9, weight: 700, fill: "#ffffff", anchor: "middle" }),
-    text(project.name, 46, 35, { size: 10, weight: 700 }),
+    rect(8, 24, 26, 26, project.color, { delay: index * 0.18, radius: 5 }),
+    text(project.mark, 21, 41, { size: 8, weight: 700, fill: "#ffffff", anchor: "middle" }),
+    text(project.name, 42, 35, { size: 10, weight: 700 }),
     ...description.map((line, lineIndex) =>
-      text(line, 46, 52 + lineIndex * 11, { size: 7, fill: "var(--muted)" })),
-    text("OPEN PROJECT ↗", 46, 85, { size: 7, fill: palette.green, className: "label" }),
+      text(line, 42, 51 + lineIndex * 12, { size: 8, fill: "var(--muted)" })),
+    text("OPEN PROJECT ↗", 42, 96, { size: 7, fill: palette.green, className: "label" }),
   ];
-  return card(project.name, project.description, 180, 100, content.join(""));
+  return card(project.name, project.description, 150, 108, content.join(""));
 }
 
 function renderLink(link, index) {
@@ -741,12 +741,12 @@ function renderLinkMobile(link, index) {
   }
   const colors = [palette.green, palette.blue, palette.purple, palette.orange];
   const content = [
-    `<rect x="2" y="5" width="68" height="34" rx="6" fill="var(--soft)" stroke="var(--line)"/>`,
-    rect(8, 14, 16, 16, colors[index % colors.length], { delay: index * 0.16, radius: 3 }),
-    text(link.mark, 16, 25, { size: 7, weight: 700, fill: "#ffffff", anchor: "middle" }),
-    text(link.label, 28, 26, { size: 8, weight: 600 }),
+    `<rect x="1" y="5" width="54" height="34" rx="6" fill="var(--soft)" stroke="var(--line)"/>`,
+    rect(5, 14, 14, 14, colors[index % colors.length], { delay: index * 0.16, radius: 3 }),
+    text(link.mark, 12, 24, { size: 6, weight: 700, fill: "#ffffff", anchor: "middle" }),
+    text(link.label, 22, 26, { size: 7, weight: 600 }),
   ];
-  return card(`${link.label} link`, `Open ${link.label}`, 72, 44, content.join(""));
+  return card(`${link.label} link`, `Open ${link.label}`, 56, 44, content.join(""));
 }
 
 async function updateReadme() {
