@@ -349,7 +349,8 @@ function renderAbout() {
 }
 
 function renderStack() {
-  const items = config.stack.slice(0, 8);
+  const items = config.stack.slice(0, 12);
+  const rows = Math.ceil(items.length / 4);
   const content = [text("STACK / tools I reach for", 36, 36, { className: "label" })];
   items.forEach((item, index) => {
     const col = index % 4;
@@ -366,7 +367,7 @@ function renderStack() {
       "</g>",
     );
   });
-  return card("Tech stack", "Technology blocks flipping into place", 900, 260, content.join(""));
+  return card("Tech stack", "Technology blocks flipping into place", 900, 68 + rows * 96, content.join(""));
 }
 
 function renderStats(data) {
