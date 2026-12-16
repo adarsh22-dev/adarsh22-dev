@@ -267,7 +267,7 @@ function pixelName(name, x, y, cell, seed) {
   const result = [];
   for (let row = 0; row < 16; row += 1) {
     for (let col = 0; col < 40; col += 1) {
-      const bright = rng() > 0.93;
+      const bright = rng() > 0.985;
       result.push(rect(
         x + col * cell,
         y + row * cell,
