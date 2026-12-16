@@ -267,13 +267,13 @@ function pixelName(name, x, y, cell, seed) {
   const result = [];
   for (let row = 0; row < 16; row += 1) {
     for (let col = 0; col < 40; col += 1) {
-      const bright = rng() > 0.77;
+      const bright = rng() > 0.93;
       result.push(rect(
         x + col * cell,
         y + row * cell,
         cell - 1,
         cell - 1,
-        bright ? "#238636" : "var(--soft)",
+        bright ? "#0e4429" : "var(--soft)",
         { delay: (row * 40 + col) * 0.003 },
       ));
     }
