@@ -1,8 +1,8 @@
 <div align="center">
 
 <picture>
-  <source media="(prefers-color-scheme: light)" srcset="profile/cards/header.svg">
-  <img src="profile/cards/header.svg" width="100%" alt="Adarsh Singh, built from contribution squares">
+  <source media="(prefers-color-scheme: light)" srcset="profile/cards/header-single-line.svg">
+  <img src="profile/cards/header-single-line.svg" width="100%" alt="Adarsh Singh, built from contribution squares">
 </picture>
 
 <picture>
