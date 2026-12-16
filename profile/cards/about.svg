@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="900" height="280" viewBox="0 0 900 280" role="img" aria-labelledby="title description">
+  <title id="title">About</title>
+  <desc id="description">A git log of profile details</desc>
+  <style>
+    :root{color-scheme:dark light;--bg:#0d1117;--panel:#161b22;--text:#e6edf3;--muted:#8b949e;--line:#30363d;--grid:#0d1117;--soft:#21262d}
+    @media(prefers-color-scheme:light){:root{--bg:#ffffff;--panel:#f6f8fa;--text:#1f2328;--muted:#59636e;--line:#d1d9e0;--grid:#ffffff;--soft:#eaeef2}}
+    *{box-sizing:border-box}
+    .panel{fill:var(--panel);stroke:var(--line);stroke-width:1}
+    .copy{font-family:ui-monospace,SFMono-Regular,Consolas,monospace}
+    .label{font-family:ui-monospace,SFMono-Regular,Consolas,monospace;fill:var(--muted);font-size:11px;letter-spacing:1.5px}
+    .tile{opacity:0;transform-box:fill-box;transform-origin:center;animation:build 13s ease-in-out infinite both}
+    .flip{transform-box:fill-box;transform-origin:center;animation:flip 13s ease-in-out infinite both}
+    .no-anim{opacity:1}
+    @keyframes build{0%,4%{opacity:0;transform:translateY(-5px) scale(.75)}20%,76%{opacity:1;transform:translateY(0) scale(1)}92%,100%{opacity:0;transform:translateY(4px) scale(.9)}}
+    @keyframes flip{0%,5%{opacity:0;transform:rotateX(90deg)}22%,76%{opacity:1;transform:rotateX(0)}92%,100%{opacity:0;transform:rotateX(-90deg)}}
+    @media(prefers-reduced-motion:reduce){.tile,.flip{animation:none;opacity:1;transform:none}}
+  </style>
+  <rect class="panel" x=".5" y=".5" width="899" height="279" rx="14"/>
+  <text class="label" x="36" y="36" font-size="15" font-weight="400" fill="var(--text)">ABOUT / git log --oneline</text><path d="M56 64v114" stroke="#39d353" stroke-width="2" stroke-dasharray="4 5"/><rect class="tile" x="51" y="72" width="10" height="10" rx="1" fill="#39d353" opacity="1" style="animation-delay:0.00s"/><text class="copy" x="79" y="82" font-size="11" font-weight="400" fill="#39d353">46bf41b</text><text class="copy" x="146" y="82" font-size="14" font-weight="400" fill="var(--text)">I build production-ready AI and full-stack applications.</text><rect class="tile" x="51" y="110" width="10" height="10" rx="1" fill="#39d353" opacity="1" style="animation-delay:0.25s"/><text class="copy" x="79" y="120" font-size="11" font-weight="400" fill="#39d353">2ba4186</text><text class="copy" x="146" y="120" font-size="14" font-weight="400" fill="var(--text)">Currently exploring multi-agent systems, RAG, and MCP.</text><rect class="tile" x="51" y="148" width="10" height="10" rx="1" fill="#39d353" opacity="1" style="animation-delay:0.50s"/><text class="copy" x="79" y="158" font-size="11" font-weight="400" fill="#39d353">9494736</text><text class="copy" x="146" y="158" font-size="14" font-weight="400" fill="var(--text)">I like turning ambitious ideas into useful software.</text><text class="copy" x="78" y="244" font-size="11" font-weight="400" fill="var(--muted)">HEAD -&gt; main</text>
+</svg>

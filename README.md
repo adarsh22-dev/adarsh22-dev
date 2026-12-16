@@ -1,62 +1,51 @@
 <div align="center">
-<img src="./profile/cards/01-header.svg" width="100%" alt="Adarsh Singh — Claude AI Engineer Header Card" />
-<br />
-<a href="https://github.com/adarsh22-dev">
-<img src="https://komarev.com/ghpvc/?username=adarsh22-dev&label=PROFILE+VIEWS&color=FF8A3D&style=for-the-badge" alt="Profile Views" />
-</a>
 
+<picture>
+  <source media="(prefers-color-scheme: light)" srcset="profile/cards/header.svg">
+  <img src="profile/cards/header.svg" width="100%" alt="Adarsh Singh, built from contribution squares">
+</picture>
 
-<img src="./profile/cards/02-about.svg" width="100%" alt="About Adarsh Singh Chat Card" />
+<picture>
+  <source media="(prefers-color-scheme: light)" srcset="profile/cards/about.svg">
+  <img src="profile/cards/about.svg" width="100%" alt="About Adarsh Singh, shown as a git log">
+</picture>
 
+<picture>
+  <source media="(prefers-color-scheme: light)" srcset="profile/cards/stack.svg">
+  <img src="profile/cards/stack.svg" width="100%" alt="Technology stack built from squares">
+</picture>
 
-<img src="./profile/cards/03-tech-stack.svg" width="100%" alt="Tech Stack 3D Orbit Card" />
+<picture>
+  <source media="(prefers-color-scheme: light)" srcset="profile/cards/stats.svg">
+  <img src="profile/cards/stats.svg" width="100%" alt="GitHub commits, pull requests, issues, stars, and repositories">
+</picture>
 
+<picture>
+  <source media="(prefers-color-scheme: light)" srcset="profile/cards/languages.svg">
+  <img src="profile/cards/languages.svg" width="100%" alt="Programming language proportions shown as 100 squares">
+</picture>
 
-<img src="./profile/cards/04a-stats.svg" width="49%" alt="GitHub Stats Card" />
-<img src="./profile/cards/04b-languages.svg" width="49%" alt="Most Used Languages Card" />
+<picture>
+  <source media="(prefers-color-scheme: light)" srcset="profile/cards/streak.svg">
+  <img src="profile/cards/streak.svg" width="100%" alt="Contribution calendar and longest streak">
+</picture>
 
+<a href="https://github.com/adarsh22-dev/NEXUS-AI-Enterprise-Multi-Agent-AI-Workflow-RAG-Platform"><img src="profile/cards/project-1.svg" width="49%" alt="NEXUS AI project"></a>
+<a href="https://nexus-ai-os-ten.vercel.app"><img src="profile/cards/project-2.svg" width="49%" alt="NexusAI OS project"></a>
+<br>
+<a href="https://github.com/adarsh22-dev/Shopify-AI-Assistant-Embedded-App-for-Conversational-Commerces"><img src="profile/cards/project-3.svg" width="49%" alt="Shopify AI project"></a>
+<a href="https://github.com/adarsh22-dev/Ecommerce_Website"><img src="profile/cards/project-4.svg" width="49%" alt="Ecommerce project"></a>
 
-<img src="./profile/cards/05-streak.svg" width="100%" alt="GitHub Streak Card" />
+<picture>
+  <source media="(prefers-color-scheme: light)" srcset="profile/cards/links.svg">
+  <img src="profile/cards/links.svg" width="100%" alt="Social and contact links">
+</picture>
 
+<picture>
+  <source media="(prefers-color-scheme: light)" srcset="profile/cards/footer.svg">
+  <img src="profile/cards/footer.svg" width="100%" alt="Everything up-to-date">
+</picture>
 
-<img src="./profile/cards/06-tetris.svg" width="100%" alt="Contribution Tetris Card" />
-
-
-<img src="./profile/cards/07-activity.svg" width="100%" alt="Contribution Activity Card" />
-
-
-<img src="./profile/cards/08-trophies.svg" width="100%" alt="Trophy Cabinet Card" />
-
-
-<img src="./profile/cards/09-achievements.svg" width="100%" alt="GitHub Achievements Card" />
-
-
-<img src="./profile/cards/10-competitive.svg" width="100%" alt="Engineering Impact & Coding Profiles Card" />
-
-
-<a href="https://github.com/adarsh22-dev/NEXUS-AI-Enterprise-Multi-Agent-AI-Workflow-RAG-Platform">
-<img src="./profile/cards/11a-project-1.svg" width="49%" alt="NEXUS-AI" />
-</a>
-<a href="https://nexus-ai-os-ten.vercel.app">
-<img src="./profile/cards/11b-project-2.svg" width="49%" alt="NexusAI-OS" />
-</a>
-<br />
-<a href="https://github.com/adarsh22-dev/Shopify-AI-Assistant-Embedded-App-for-Conversational-Commerces">
-<img src="./profile/cards/11c-project-3.svg" width="49%" alt="Customer-Support-AI" />
-</a>
-<a href="https://github.com/adarsh22-dev/Ecommerce_Website">
-<img src="./profile/cards/11d-project-4.svg" width="49%" alt="ECOM-Multi-Tenant" />
-</a>
-
-
-<a href="https://github.com/adarsh22-dev"><img src="./profile/cards/12a-link-1.svg" width="13.4%" alt="GitHub" /></a>
-<a href="https://www.linkedin.com/in/adarshvinodkumarsingh"><img src="./profile/cards/12b-link-2.svg" width="13.4%" alt="LinkedIn" /></a>
-<a href="https://nexus-ai-os-ten.vercel.app"><img src="./profile/cards/12c-link-3.svg" width="13.4%" alt="NexusAI OS" /></a>
-<a href="https://adarsh-singh-portfolio.vercel.app/"><img src="./profile/cards/12d-link-4.svg" width="13.4%" alt="Portfolio" /></a>
-<a href="mailto:adarshsingh55555ac@gmail.com"><img src="./profile/cards/12e-link-5.svg" width="13.4%" alt="Email" /></a>
-<a href="https://leetcode.com/u/adarsh22-dev"><img src="./profile/cards/12f-link-6.svg" width="13.4%" alt="LeetCode" /></a>
-<a href="https://www.hackerrank.com/profile/adarsh22_dev"><img src="./profile/cards/12g-link-7.svg" width="13.4%" alt="HackerRank" /></a>
-
-
-<img src="./profile/cards/13-footer.svg" width="100%" alt="Profile Footer" />
 </div>
+
+Profile cards are generated from [`profile/config.json`](profile/config.json) and GitHub's public contribution data. To preview locally, run `node scripts/generate.js --sample`. The daily workflow refreshes the cards; edit the config, commit, and push to change your details.

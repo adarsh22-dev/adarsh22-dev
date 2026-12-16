@@ -1,0 +1,58 @@
+{
+  "username": "adarsh22-dev",
+  "name": "Adarsh Singh",
+  "headline": "AI ENGINEER  /  SOFTWARE ENGINEER",
+  "about": [
+    "I build production-ready AI and full-stack applications.",
+    "Currently exploring multi-agent systems, RAG, and MCP.",
+    "I like turning ambitious ideas into useful software."
+  ],
+  "stack": [
+    { "name": "Python", "mark": "PY", "color": "#3572A5" },
+    { "name": "TypeScript", "mark": "TS", "color": "#3178C6" },
+    { "name": "React", "mark": "RE", "color": "#61DAFB" },
+    { "name": "Node.js", "mark": "NO", "color": "#539E43" },
+    { "name": "LangGraph", "mark": "LG", "color": "#D97757" },
+    { "name": "MCP", "mark": "M", "color": "#A371F7" },
+    { "name": "PostgreSQL", "mark": "PG", "color": "#4169E1" },
+    { "name": "Docker", "mark": "DK", "color": "#2496ED" }
+  ],
+  "projects": [
+    {
+      "name": "NEXUS AI",
+      "description": "Multi-agent workflows, RAG, and enterprise AI.",
+      "url": "https://github.com/adarsh22-dev/NEXUS-AI-Enterprise-Multi-Agent-AI-Workflow-RAG-Platform",
+      "mark": "NX",
+      "color": "#A371F7"
+    },
+    {
+      "name": "NexusAI OS",
+      "description": "An AI workspace for coding, research, and creation.",
+      "url": "https://nexus-ai-os-ten.vercel.app",
+      "mark": "OS",
+      "color": "#58A6FF"
+    },
+    {
+      "name": "Shopify AI",
+      "description": "Conversational commerce and store assistance.",
+      "url": "https://github.com/adarsh22-dev/Shopify-AI-Assistant-Embedded-App-for-Conversational-Commerces",
+      "mark": "SA",
+      "color": "#7EE787"
+    },
+    {
+      "name": "Ecommerce",
+      "description": "A multi-tenant ecommerce application.",
+      "url": "https://github.com/adarsh22-dev/Ecommerce_Website",
+      "mark": "EC",
+      "color": "#F0883E"
+    }
+  ],
+  "links": [
+    { "label": "GitHub", "url": "https://github.com/adarsh22-dev", "mark": "GH" },
+    { "label": "LinkedIn", "url": "https://www.linkedin.com/in/adarshvinodkumarsingh", "mark": "IN" },
+    { "label": "Portfolio", "url": "https://adarsh-singh-portfolio.vercel.app/", "mark": "↗" },
+    { "label": "Email", "url": "mailto:adarshsingh55555ac@gmail.com", "mark": "@" },
+    { "label": "LeetCode", "url": "https://leetcode.com/u/adarsh22-dev", "mark": "LC" }
+  ],
+  "avatar": "profile/avatar.jpg"
+}

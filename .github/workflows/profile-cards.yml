@@ -1,0 +1,39 @@
+name: Profile cards
+
+on:
+  schedule:
+    - cron: "17 5 * * *"
+  workflow_dispatch:
+  push:
+    paths:
+      - "profile/config.json"
+      - "profile/avatar.jpg"
+      - "scripts/generate.js"
+      - ".github/workflows/profile-cards.yml"
+
+permissions:
+  contents: write
+
+jobs:
+  generate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Generate profile cards
+        run: node scripts/generate.js
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+      - name: Commit updated cards
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add profile/cards
+          if git diff --cached --quiet; then
+            echo "Profile cards are already up to date."
+          else
+            git commit -m "Update profile cards"
+            git push
+          fi
