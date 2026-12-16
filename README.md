@@ -36,10 +36,13 @@
 <a href="https://github.com/adarsh22-dev/Shopify-AI-Assistant-Embedded-App-for-Conversational-Commerces"><img src="profile/cards/project-3.svg" width="49%" alt="Shopify AI project"></a>
 <a href="https://github.com/adarsh22-dev/Ecommerce_Website"><img src="profile/cards/project-4.svg" width="49%" alt="Ecommerce project"></a>
 
-<picture>
-  <source media="(prefers-color-scheme: light)" srcset="profile/cards/links.svg">
-  <img src="profile/cards/links.svg" width="100%" alt="Social and contact links">
-</picture>
+<!-- PROFILE-LINKS:START -->
+<a href="https://github.com/adarsh22-dev"><img src="profile/cards/link-1.svg" width="18%" alt="GitHub"></a>
+<a href="https://www.linkedin.com/in/adarshvinodkumarsingh"><img src="profile/cards/link-2.svg" width="18%" alt="LinkedIn"></a>
+<a href="https://adarsh-singh-portfolio.vercel.app/"><img src="profile/cards/link-3.svg" width="18%" alt="Portfolio"></a>
+<a href="mailto:adarshsingh55555ac@gmail.com"><img src="profile/cards/link-4.svg" width="18%" alt="Email"></a>
+<a href="https://leetcode.com/u/adarsh22-dev"><img src="profile/cards/link-5.svg" width="18%" alt="LeetCode"></a>
+<!-- PROFILE-LINKS:END -->
 
 <picture>
   <source media="(prefers-color-scheme: light)" srcset="profile/cards/footer.svg">

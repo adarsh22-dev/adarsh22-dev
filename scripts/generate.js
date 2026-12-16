@@ -76,8 +76,8 @@ function card(title, subtitle, width, height, content) {
     .tile{opacity:1;transform-box:fill-box;transform-origin:center;animation:build ${duration}s ease-in-out infinite both}
     .flip{opacity:1;transform-box:fill-box;transform-origin:center;animation:flip ${duration}s ease-in-out infinite both}
     .no-anim{opacity:1}
-    @keyframes build{0%,5%{opacity:0;transform:translateY(-5px) scale(.75)}18%,84%{opacity:1;transform:translateY(0) scale(1)}96%,100%{opacity:0;transform:translateY(4px) scale(.9)}}
-    @keyframes flip{0%,5%{opacity:0;transform:rotateX(90deg)}18%,84%{opacity:1;transform:rotateX(0)}96%,100%{opacity:0;transform:rotateX(-90deg)}}
+    @keyframes build{0%,5%{opacity:.45;transform:translateY(-3px) scale(.9)}18%,84%{opacity:1;transform:translateY(0) scale(1)}96%,100%{opacity:.55;transform:translateY(2px) scale(.96)}}
+    @keyframes flip{0%,5%{opacity:.55;transform:rotateX(20deg)}18%,84%{opacity:1;transform:rotateX(0)}96%,100%{opacity:.65;transform:rotateX(-10deg)}}
     @media(prefers-reduced-motion:reduce){.tile,.flip{animation:none;opacity:1;transform:none}}
   </style>
   <rect class="panel" x=".5" y=".5" width="${width - 1}" height="${height - 1}" rx="14"/>
@@ -508,19 +508,41 @@ function renderProject(project, index) {
   return card(project.name, project.description, 430, 125, content.join(""));
 }
 
-function renderLinks() {
-  const links = config.links.slice(0, 6);
-  const content = [text("LINKS / find me around the web", 36, 36, { className: "label" })];
-  links.forEach((link, index) => {
-    const x = 38 + index * 142;
-    content.push(
-      `<rect x="${x}" y="67" width="128" height="70" rx="8" fill="var(--soft)" stroke="var(--line)"/>`,
-      rect(x + 44, 80, 40, 30, index % 2 ? palette.blue : palette.green, { delay: index * 0.2, radius: 5 }),
-      text(link.mark, x + 64, 101, { size: 12, weight: 700, fill: "#ffffff", anchor: "middle" }),
-      text(link.label, x + 64, 127, { size: 11, weight: 600, anchor: "middle" }),
-    );
-  });
-  return card("Links", "Social and contact links", 900, 170, content.join(""));
+function renderLink(link, index) {
+  if (!/^(https?:\/\/|mailto:)/i.test(link.url)) {
+    throw new Error(`Unsupported URL for profile link "${link.label}"`);
+  }
+  const colors = [palette.green, palette.blue, palette.purple, palette.orange];
+  const content = [
+    `<rect x="18" y="16" width="164" height="58" rx="8" fill="var(--soft)" stroke="var(--line)"/>`,
+    rect(30, 30, 30, 30, colors[index % colors.length], { delay: index * 0.16, radius: 5 }),
+    text(link.mark, 45, 50, { size: 11, weight: 700, fill: "#ffffff", anchor: "middle" }),
+    text(link.label, 72, 50, { size: 12, weight: 600 }),
+  ];
+  return card(`${link.label} link`, `Open ${link.label}`, 200, 90, content.join(""));
+}
+
+async function updateReadme() {
+  const startMarker = "<!-- PROFILE-LINKS:START -->";
+  const endMarker = "<!-- PROFILE-LINKS:END -->";
+  const readmePath = path.join(root, "README.md");
+  const source = await fs.readFile(readmePath, "utf8");
+  const start = source.indexOf(startMarker);
+  const end = source.indexOf(endMarker);
+  if (start < 0 || end < start) {
+    throw new Error("README.md is missing the profile-links marker block");
+  }
+
+  const width = Math.floor(90 / Math.min(config.links.length, 6));
+  const links = config.links.slice(0, 6).map((link, index) =>
+    `<a href="${escapeXml(link.url)}"><img src="profile/cards/link-${index + 1}.svg" width="${width}%" alt="${escapeXml(link.label)}"></a>`,
+  ).join("\n");
+  const before = source.slice(0, start + startMarker.length);
+  const after = source.slice(end);
+  const updated = `${before}\n${links}\n${after}`;
+  if (updated !== source) {
+    await fs.writeFile(readmePath, updated, "utf8");
+  }
 }
 
 function renderFooter() {
@@ -544,6 +566,7 @@ async function main() {
   const avatarPath = path.resolve(root, config.avatar);
   await fs.access(avatarPath);
   await fs.mkdir(outputDir, { recursive: true });
+  await fs.rm(path.join(outputDir, "links.svg"), { force: true });
   const avatar = `data:image/jpeg;base64,${(await fs.readFile(avatarPath)).toString("base64")}`;
 
   const sample = process.argv.includes("--sample");
@@ -561,10 +584,13 @@ async function main() {
     save("streak.svg", renderStreak(data)),
     ...config.projects.slice(0, 4).map((project, index) =>
       save(`project-${index + 1}.svg`, renderProject(project, index))),
-    save("links.svg", renderLinks()),
+    ...config.links.slice(0, 6).map((link, index) =>
+      save(`link-${index + 1}.svg`, renderLink(link, index))),
     save("footer.svg", renderFooter()),
   ]);
-  console.log(`Generated 12 profile cards${data.sample ? " with sample data" : ""}.`);
+  await updateReadme();
+  const cardCount = 7 + Math.min(config.projects.length, 4) + Math.min(config.links.length, 6);
+  console.log(`Generated ${cardCount} profile cards${data.sample ? " with sample data" : ""}.`);
 }
 
 await main();

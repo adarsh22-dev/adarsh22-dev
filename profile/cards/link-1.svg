@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="200" height="90" viewBox="0 0 200 90" role="img" aria-labelledby="title description">
+  <title id="title">GitHub link</title>
+  <desc id="description">Open GitHub</desc>
+  <style>
+    :root{color-scheme:dark light;--bg:#0d1117;--panel:#161b22;--text:#e6edf3;--muted:#8b949e;--line:#30363d;--grid:#0d1117;--soft:#21262d}
+    @media(prefers-color-scheme:light){:root{--bg:#ffffff;--panel:#f6f8fa;--text:#1f2328;--muted:#59636e;--line:#d1d9e0;--grid:#ffffff;--soft:#eaeef2}}
+    *{box-sizing:border-box}
+    .panel{fill:var(--panel);stroke:var(--line);stroke-width:1}
+    .copy{font-family:ui-monospace,SFMono-Regular,Consolas,monospace}
+    .label{font-family:ui-monospace,SFMono-Regular,Consolas,monospace;fill:var(--muted);font-size:11px;letter-spacing:1.5px}
+    .tile{opacity:1;transform-box:fill-box;transform-origin:center;animation:build 28s ease-in-out infinite both}
+    .flip{opacity:1;transform-box:fill-box;transform-origin:center;animation:flip 28s ease-in-out infinite both}
+    .no-anim{opacity:1}
+    @keyframes build{0%,5%{opacity:.45;transform:translateY(-3px) scale(.9)}18%,84%{opacity:1;transform:translateY(0) scale(1)}96%,100%{opacity:.55;transform:translateY(2px) scale(.96)}}
+    @keyframes flip{0%,5%{opacity:.55;transform:rotateX(20deg)}18%,84%{opacity:1;transform:rotateX(0)}96%,100%{opacity:.65;transform:rotateX(-10deg)}}
+    @media(prefers-reduced-motion:reduce){.tile,.flip{animation:none;opacity:1;transform:none}}
+  </style>
+  <rect class="panel" x=".5" y=".5" width="199" height="89" rx="14"/>
+  <rect x="18" y="16" width="164" height="58" rx="8" fill="var(--soft)" stroke="var(--line)"/><rect class="tile" x="30" y="30" width="30" height="30" rx="5" fill="#39d353" opacity="1" style="animation-delay:0.00s"/><text class="copy" x="45" y="50" font-size="11" font-weight="700" fill="#ffffff" text-anchor="middle">GH</text><text class="copy" x="72" y="50" font-size="12" font-weight="600" fill="var(--text)">GitHub</text>
+</svg>
