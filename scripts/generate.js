@@ -262,47 +262,55 @@ const font = {
 };
 
 function pixelName(name, x, y, cell, seed) {
-  const lines = name.toUpperCase().split(/\s+/);
+  const characters = [...name.toUpperCase()];
+  const columns = characters.reduce((width, char) => width + (char === " " ? 4 : 6), 0) - 1;
+  const maxWidth = 588;
+  if (columns < 1 || columns > maxWidth / 4) {
+    throw new Error(`Profile name "${name}" is too long for one line; use a shorter name or initials.`);
+  }
+  const size = Math.min(cell, maxWidth / columns);
+  const gridColumns = Math.floor(maxWidth / size);
+  const startColumn = Math.floor((gridColumns - columns) / 2);
   const rng = random(seed);
   const result = [];
-  for (let row = 0; row < 16; row += 1) {
-    for (let col = 0; col < 40; col += 1) {
+  for (let row = 0; row < 7; row += 1) {
+    for (let col = 0; col < gridColumns; col += 1) {
       const bright = rng() > 0.985;
       result.push(rect(
-        x + col * cell,
-        y + row * cell,
-        cell - 1,
-        cell - 1,
+        x + col * size,
+        y + row * size,
+        size - 1,
+        size - 1,
         bright ? "#0e4429" : "var(--soft)",
-        { delay: (row * 40 + col) * 0.003 },
+        { delay: (row * gridColumns + col) * 0.003 },
       ));
     }
   }
-  lines.slice(0, 2).forEach((line, lineIndex) => {
-    let col = 0;
-    for (const char of line) {
-      const glyph = font[char];
-      if (!glyph) {
-        col += 6;
-        continue;
-      }
+  let col = startColumn;
+  for (const char of characters) {
+    if (char === " ") {
+      col += 4;
+      continue;
+    }
+    const glyph = font[char];
+    if (glyph) {
       glyph.forEach((glyphRow, row) => {
         [...glyphRow].forEach((on, glyphCol) => {
           if (on === "1") {
             result.push(rect(
-              x + (col + glyphCol) * cell,
-              y + (lineIndex * 8 + row) * cell,
-              cell - 1,
-              cell - 1,
+              x + (col + glyphCol) * size,
+              y + row * size,
+              size - 1,
+              size - 1,
               palette.green,
-              { delay: 0.6 + (lineIndex * 8 + row) * 0.035 + (col + glyphCol) * 0.006 },
+              { delay: 0.6 + row * 0.035 + (col + glyphCol) * 0.006 },
             ));
           }
         });
       });
-      col += 6;
     }
-  });
+    col += 6;
+  }
   return result.join("");
 }
 
@@ -313,10 +321,10 @@ function renderHeader(data, image) {
     `<image href="${image}" x="42" y="58" width="160" height="160" preserveAspectRatio="xMidYMid slice" image-rendering="pixelated"/>`,
     `<path d="${Array.from({ length: 39 }, (_, i) => `M${46 + (i + 1) * 4} 58v160 M42 ${62 + (i + 1) * 4}h160`).join(" ")}" fill="none" stroke="var(--grid)" stroke-width=".7" opacity=".35"/>`,
     `<rect x="42" y="58" width="160" height="160" rx="4" fill="none" stroke="var(--line)"/>`,
-    pixelName(config.name, 278, 69, 6, hash(config.name)),
-    text(config.headline, 278, 207, { size: 15, weight: 600, fill: "var(--text)" }),
-    text(`github.com/${config.username}`, 278, 239, { size: 13, fill: "var(--muted)" }),
-    text("BUILDING IN PUBLIC  ·  ONE SQUARE AT A TIME", 278, 278, { size: 11, fill: palette.green, className: "label" }),
+    pixelName(config.name, 278, 82, 7, hash(config.name)),
+    text(config.headline, 278, 170, { size: 15, weight: 600, fill: "var(--text)" }),
+    text(`github.com/${config.username}`, 278, 202, { size: 13, fill: "var(--muted)" }),
+    text("BUILDING IN PUBLIC  ·  ONE SQUARE AT A TIME", 278, 240, { size: 11, fill: palette.green, className: "label" }),
   ].join("");
   return card(config.name, "Profile header with a square-pixel avatar and name", 900, 310, content);
 }
