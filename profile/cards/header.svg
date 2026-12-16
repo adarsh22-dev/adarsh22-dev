@@ -11,8 +11,8 @@
     .tile{opacity:1;transform-box:fill-box;transform-origin:center;animation:build 20s ease-in-out infinite both}
     .flip{opacity:1;transform-box:fill-box;transform-origin:center;animation:flip 20s ease-in-out infinite both}
     .no-anim{opacity:1}
-    @keyframes build{0%,5%{opacity:.45;transform:translateY(-3px) scale(.9)}18%,84%{opacity:1;transform:translateY(0) scale(1)}96%,100%{opacity:.55;transform:translateY(2px) scale(.96)}}
-    @keyframes flip{0%,5%{opacity:.55;transform:rotateX(20deg)}18%,84%{opacity:1;transform:rotateX(0)}96%,100%{opacity:.65;transform:rotateX(-10deg)}}
+    @keyframes build{0%,5%{opacity:.85;transform:translateY(-2px) scale(.96)}18%,84%{opacity:1;transform:translateY(0) scale(1)}96%,100%{opacity:.9;transform:translateY(1px) scale(.98)}}
+    @keyframes flip{0%,5%{opacity:.8;transform:rotateX(10deg)}18%,84%{opacity:1;transform:rotateX(0)}96%,100%{opacity:.9;transform:rotateX(-5deg)}}
     @media(prefers-reduced-motion:reduce){.tile,.flip{animation:none;opacity:1;transform:none}}
   </style>
   <rect class="panel" x=".5" y=".5" width="899" height="309" rx="14"/>
